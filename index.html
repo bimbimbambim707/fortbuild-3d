@@ -1,5 +1,18 @@
 <!DOCTYPE html>
-<html lang="ru-RU" class="transparentSkybridgeBackground desktopSkybridge dark" data-theme="dark" style="color-scheme: dark; --safe-area-inset-top: 0px; --safe-area-inset-bottom: 0px; --safe-area-inset-left: 0px; --safe-area-inset-right: 0px;"><head><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
+<html lang="ru-RU" class="transparentSkybridgeBackground desktopSkybridge dark" data-theme="dark" style="color-scheme: dark; --safe-area-inset-top: 0px; --safe-area-inset-bottom: 0px; --safe-area-inset-left: 0px; --safe-area-inset-right: 0px;"><head>
+        <script src="https://fortbuild-3d-server.onrender.com/socket.io/socket.io.js"></script>
+        <script>
+window.fortbuildSocket = io("https://fortbuild-3d-server.onrender.com");
+
+window.fortbuildSocket.on("connect", () => {
+  console.log("FORTBUILD ONLINE!");
+});
+
+window.fortbuildSocket.on("connect_error", (error) => {
+  console.log("SERVER ERROR:", error.message);
+});
+</script>
+        <style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
         window.__firebase_config = firebaseConfig;
         window.__initial_auth_token = initialAuthToken;
         window.__app_id = appId;
