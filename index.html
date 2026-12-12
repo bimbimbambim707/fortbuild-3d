@@ -36,7 +36,11 @@ function showFortbuildStatus() {
 window.fortbuildSocket.on("connect", showFortbuildStatus);
 window.fortbuildSocket.on("disconnect", showFortbuildStatus);
 
-document.addEventListener("DOMContentLoaded", showFortbuildStatus); = io("https://fortbuild-3d-server.onrender.com");
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", showFortbuildStatus);
+} else {
+  showFortbuildStatus();
+} = io("https://fortbuild-3d-server.onrender.com");
 
 window.fortbuildSocket.on("connect", () => {
   const status = document.createElement("div");
