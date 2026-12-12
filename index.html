@@ -2,69 +2,45 @@
 <html lang="ru-RU" class="transparentSkybridgeBackground desktopSkybridge dark" data-theme="dark" style="color-scheme: dark; --safe-area-inset-top: 0px; --safe-area-inset-bottom: 0px; --safe-area-inset-left: 0px; --safe-area-inset-right: 0px;"><head>
         <script src="https://fortbuild-3d-server.onrender.com/socket.io/socket.io.js"></script>
         <script>
-window.fortbuildSocket = io("https://fortbuild-3d-server.onrender.com");
+window.addEventListener("load", function() {
+  const status = document.createElement("div");
 
-document.addEventListener("DOMContentLoaded", function() {
-  const test = document.createElement("div");
-  test.innerText = "showFortbuildStatus()";
-  test.style.cssText = "position:fixed;top:15px;right:15px;z-index:9999999;background:lime;color:black;padding:15px;font-size:20px;font-weight:bold;";
-  document.body.appendChild(test);
-});
-                function showFortbuildStatus() {
-  let status = document.getElementById("fortbuild-status");
+  status.style.cssText = `
+    position:fixed;
+    top:15px;
+    right:15px;
+    z-index:99999999;
+    background:#dc2626;
+    color:white;
+    padding:12px 18px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:bold;
+  `;
 
-  if (!status) {
-    status = document.createElement("div");
-    status.id = "fortbuild-status";
-    status.style.cssText = `
-      position:fixed;
-      top:15px;
-      right:15px;
-      z-index:999999;
-      padding:10px 16px;
-      border-radius:8px;
-      color:white;
-      font-weight:bold;
-      background:red;
-    `;
-    document.body.appendChild(status);
+  status.innerText = "FORTBUILD CONNECTING...";
+  document.body.appendChild(status);
+
+  if (typeof io === "undefined") {
+    status.innerText = "SOCKET.IO ERROR";
+    return;
   }
 
-  status.innerText = window.fortbuildSocket.connected
-    ? "FORTBUILD ONLINE"
-    : "FORTBUILD OFFLINE";
+  const socket = io("https://fortbuild-3d-server.onrender.com");
 
-  status.style.background = window.fortbuildSocket.connected
-    ? "#16a34a"
-    : "#dc2626";
-}
+  socket.on("connect", function() {
+    status.innerText = "FORTBUILD ONLINE";
+    status.style.background = "#16a34a";
+  });
 
-window.fortbuildSocket.on("connect", showFortbuildStatus);
-window.fortbuildSocket.on("disconnect", showFortbuildStatus);
+  socket.on("connect_error", function() {
+    status.innerText = "FORTBUILD OFFLINE";
+  });
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", showFortbuildStatus);
-} else {
-  showFortbuildStatus();
-} = io("https://fortbuild-3d-server.onrender.com");
-
-window.fortbuildSocket.on("connect", () => {
-  const status = document.createElement("div");
-  status.innerText = "FORTBUILD ONLINE";
-  status.style.position = "fixed";
-  status.style.top = "15px";
-  status.style.right = "15px";
-  status.style.background = "#16a34a";
-  status.style.color = "white";
-  status.style.padding = "10px 16px";
-  status.style.borderRadius = "8px";
-  status.style.fontSize = "14px";
-  status.style.fontWeight = "bold";
-  status.style.zIndex = "999999";
-  document.body.appendChild(status);
-});
-window.fortbuildSocket.on("connect_error", (error) => {
-  console.log("SERVER ERROR:", error.message);
+  socket.on("disconnect", function() {
+    status.innerText = "FORTBUILD OFFLINE";
+    status.style.background = "#dc2626";
+  });
 });
 </script>
         <style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><style>@layer sandbox-defaults{html,body,#root{margin:0;padding:0}}</style><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
