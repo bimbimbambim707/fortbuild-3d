@@ -4,7 +4,13 @@
         <script>
 window.fortbuildSocket = io("https://fortbuild-3d-server.onrender.com");
 
-function showFortbuildStatus() {
+document.addEventListener("DOMContentLoaded", function() {
+  const test = document.createElement("div");
+  test.innerText = "showFortbuildStatus()";
+  test.style.cssText = "position:fixed;top:15px;right:15px;z-index:9999999;background:lime;color:black;padding:15px;font-size:20px;font-weight:bold;";
+  document.body.appendChild(test);
+});
+                function showFortbuildStatus() {
   let status = document.getElementById("fortbuild-status");
 
   if (!status) {
