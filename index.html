@@ -5,9 +5,20 @@
 window.fortbuildSocket = io("https://fortbuild-3d-server.onrender.com");
 
 window.fortbuildSocket.on("connect", () => {
-  console.log("FORTBUILD ONLINE!");
+  const status = document.createElement("div");
+  status.innerText = "FORTBUILD ONLINE";
+  status.style.position = "fixed";
+  status.style.top = "15px";
+  status.style.right = "15px";
+  status.style.background = "#16a34a";
+  status.style.color = "white";
+  status.style.padding = "10px 16px";
+  status.style.borderRadius = "8px";
+  status.style.fontSize = "14px";
+  status.style.fontWeight = "bold";
+  status.style.zIndex = "999999";
+  document.body.appendChild(status);
 });
-
 window.fortbuildSocket.on("connect_error", (error) => {
   console.log("SERVER ERROR:", error.message);
 });
